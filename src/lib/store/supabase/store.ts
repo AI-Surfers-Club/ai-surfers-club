@@ -135,7 +135,7 @@ export function createStore(): DataStore {
     },
 
     async listFilters() {
-      const rows = check(await db().from('filters').select('id, name').order('created_at')) as Filter[];
+      const rows = check(await db().from('filters').select('id, name').order('position').order('created_at')) as Filter[];
       return rows;
     },
 
@@ -146,7 +146,10 @@ export function createStore(): DataStore {
     },
 
     async addFilter(name) {
-      return check(await db().from('filters').insert({ name }).select('id, name').single()) as Filter;
+      // 새 필터는 맨 뒤에 붙는다
+      const last = check(await db().from('filters').select('position').order('position', { ascending: false }).limit(1)) as { position: number }[];
+      const position = (last[0]?.position ?? -1) + 1;
+      return check(await db().from('filters').insert({ name, position }).select('id, name').single()) as Filter;
     },
 
     async renameFilter(id, name) {
@@ -156,6 +159,22 @@ export function createStore(): DataStore {
     async deleteFilter(id) {
       // service_filters 는 ON DELETE CASCADE 로 함께 사라진다
       check(await db().from('filters').delete().eq('id', id));
+    },
+
+    async reorderFilters(ids) {
+      const current = (await this.listFilters()).map((f) => f.id);
+      if (ids.length !== current.length || new Set(ids).size !== ids.length || ids.some((id) => !current.includes(id))) {
+        throw new Error('필터 목록이 바뀌었습니다');
+      }
+      await Promise.all(ids.map(async (id, position) => check(await db().from('filters').update({ position }).eq('id', id))));
+    },
+
+    async setServiceInFilter(filterId, serviceId, included) {
+      if (included) {
+        check(await db().from('service_filters').upsert({ service_id: serviceId, filter_id: filterId }, { ignoreDuplicates: true }));
+      } else {
+        check(await db().from('service_filters').delete().eq('service_id', serviceId).eq('filter_id', filterId));
+      }
     },
 
     async getProfile(id) {

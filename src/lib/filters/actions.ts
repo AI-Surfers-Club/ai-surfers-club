@@ -71,3 +71,52 @@ export async function deleteFilterAction(id: string): Promise<FilterResult> {
   }
   return done();
 }
+
+/** 필터 순서를 바꾼다. ids 는 화면에 보이는 새 순서 그대로의 모든 필터 id */
+export async function reorderFiltersAction(ids: string[]): Promise<FilterResult> {
+  const denied = await requireAdmin();
+  if (denied) return { ok: false, error: denied };
+  try {
+    await getStore().reorderFilters(ids);
+  } catch {
+    return { ok: false, error: '순서를 저장하지 못했습니다. 창을 다시 열어 확인해주세요.' };
+  }
+  return done();
+}
+
+export type ContentItem = { id: string; name: string; tagline: string };
+export type ContentResult =
+  | { ok: true; inside: ContentItem[]; outside: ContentItem[] }
+  | { ok: false; error: string };
+
+async function content(filterId: string): Promise<ContentResult> {
+  const store = getStore();
+  if (!(await store.listFilters()).some((f) => f.id === filterId)) return { ok: false, error: '필터를 찾을 수 없습니다' };
+  const all = await store.listServices({ sort: 'name' });
+  const item = (s: (typeof all)[number]): ContentItem => ({ id: s.id, name: s.name, tagline: s.tagline });
+  return {
+    ok: true,
+    inside: all.filter((s) => s.filterIds.includes(filterId)).map(item),
+    outside: all.filter((s) => !s.filterIds.includes(filterId)).map(item),
+  };
+}
+
+/** 필터에 들어 있는 서비스와 넣을 수 있는 서비스 */
+export async function listFilterContent(filterId: string): Promise<ContentResult> {
+  const denied = await requireAdmin();
+  if (denied) return { ok: false, error: denied };
+  return content(filterId);
+}
+
+/** 서비스를 필터에 넣거나 뺀다 */
+export async function setFilterContentAction(filterId: string, serviceId: string, included: boolean): Promise<ContentResult> {
+  const denied = await requireAdmin();
+  if (denied) return { ok: false, error: denied };
+  try {
+    await getStore().setServiceInFilter(filterId, serviceId, included);
+  } catch {
+    return { ok: false, error: '저장하지 못했습니다. 다시 시도해주세요.' };
+  }
+  revalidatePath('/', 'layout');
+  return content(filterId);
+}

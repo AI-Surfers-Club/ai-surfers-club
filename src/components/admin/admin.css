@@ -13,3 +13,25 @@
 .fm-empty { padding: 16px 0; border-top: 1px solid var(--blue-30); font-size: 14px; }
 .fm-text { font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
 .fm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* 순서 이동 */
+.fm-order { display: inline-flex; flex-direction: column; gap: 2px; }
+.fm-arrow {
+  width: 22px; height: 18px; line-height: 1; font-size: 11px; font-weight: 700;
+  border: var(--border-line); border-radius: 4px; color: var(--color-blue);
+}
+.fm-arrow:disabled { opacity: .25; cursor: default; }
+.fm-arrow:not(:disabled):hover { background: var(--blue-18); }
+
+/* 필터 콘텐츠 편집 */
+.fc-modal { max-height: min(86vh, 760px); overflow-y: auto; }
+.fc-back { display: inline-block; margin-bottom: 8px; }
+.fc-sub { font-size: 13px; font-weight: 700; margin: 18px 0 6px; display: flex; gap: 8px; align-items: baseline; }
+.fc-sub .cnt { opacity: .6; font-size: 11px; font-weight: 400; }
+.fc-list .nm { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fc-list .nm small { font-weight: 400; font-size: 11px; opacity: .65; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-search {
+  width: 100%; border: var(--border-line); border-radius: var(--radius-button);
+  padding: 8px 10px; font-size: 13px; color: var(--color-blue); font-family: var(--font-body-ko); outline: none; margin-bottom: 4px;
+}
+.fc-search:focus { box-shadow: 0 0 0 3px var(--blue-18); }

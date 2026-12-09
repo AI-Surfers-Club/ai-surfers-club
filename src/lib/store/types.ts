@@ -66,6 +66,10 @@ export interface DataStore {
   renameFilter(id: string, name: string): Promise<Filter>;
   /** 필터를 지우고, 이 필터를 쓰던 서비스에서도 뗀다 */
   deleteFilter(id: string): Promise<void>;
+  /** 필터 순서를 ids 순서대로 바꾼다 (ids 는 모든 필터 id 를 한 번씩 담는다) */
+  reorderFilters(ids: string[]): Promise<void>;
+  /** 서비스를 필터에 넣거나(included=true) 뺀다 */
+  setServiceInFilter(filterId: string, serviceId: string, included: boolean): Promise<void>;
 
   getProfile(id: string): Promise<Profile | null>;
   getProfileByEmail(email: string): Promise<Profile | null>;
