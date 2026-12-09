@@ -55,3 +55,9 @@
   .nav { gap: 8px; }
   .hide-m { display: none !important; }
 }
+
+/* 하단 면책 안내 (티커에 가리지 않게 아래 여백) */
+.site-footer {
+  max-width: var(--layout-max-width); margin: -40px auto 0; padding: 20px var(--space-gutter) 64px;
+  border-top: 1px solid var(--blue-30); font-family: var(--font-body-ko); font-size: 11px; line-height: 1.6; opacity: .7;
+}

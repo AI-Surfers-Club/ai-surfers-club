@@ -96,3 +96,16 @@
   .form-wrap h1 { font-size: 40px; }
   .img-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* 게시 전 안내 */
+.notice-box {
+  border: 2px solid var(--color-warn); border-radius: var(--radius-button); color: var(--color-warn);
+  background: var(--color-warn-soft); padding: 14px 16px; margin: 32px 0 12px; font-size: 13px; line-height: 1.6;
+}
+.notice-box h2 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.notice-box ul { margin-top: 6px; padding-left: 1.2em; }
+.agree { margin-top: 0; }
+.agree-label { color: var(--color-warn); }
+.agree-label { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.agree-label input { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: var(--color-warn); }
+.field.invalid .agree-label input { outline: 2px solid var(--color-warn); outline-offset: 2px; }

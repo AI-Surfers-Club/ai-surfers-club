@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/site-header';
+import { SiteFooter } from '@/components/layout/site-footer';
 import { SideLabel, Ticker } from '@/components/layout/ticker';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_URL } from '@/lib/site';
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children, modal }: { children: ReactNode; m
       <body>
         <SiteHeader />
         {children}
+        <SiteFooter />
         {modal}
         <SideLabel />
         <Ticker />

@@ -5,6 +5,9 @@
   --color-blue-soft: #E8E9FF;
   --color-text-deep: #111A99;
   --color-image-placeholder: #EEEEEE;
+  /* 게시 전 주의 안내용 */
+  --color-warn: #B45309;
+  --color-warn-soft: #FFF7E6;
 
   --font-display: 'Playfair Display', 'Hahmlet', serif;
   --font-display-ko: 'Hahmlet', serif;

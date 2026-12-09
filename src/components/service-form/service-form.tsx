@@ -28,6 +28,8 @@ export function ServiceForm({ title, filters, initial = {}, save, cancelHref }: 
   const [description, setDescription] = useState(initial.description ?? '');
   const [images, setImages] = useState<string[]>(initial.images ?? []);
   const [filterIds, setFilterIds] = useState<string[]>(initial.filterIds ?? []);
+  const [agreed, setAgreed] = useState(false);
+  const [agreeErr, setAgreeErr] = useState(false);
   const [errors, setErrors] = useState<ServiceErrors>({});
   const [banner, setBanner] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -44,6 +46,11 @@ export function ServiceForm({ title, filters, initial = {}, save, cancelHref }: 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setBanner(null);
+    if (!agreed) {
+      setAgreeErr(true);
+      document.getElementById('f-agree')?.scrollIntoView({ block: 'center' });
+      return;
+    }
     start(async () => {
       try {
         const r = await save({ name, tagline, url, description, images, filterIds });
@@ -106,6 +113,27 @@ export function ServiceForm({ title, filters, initial = {}, save, cancelHref }: 
           ) : (
             <p className="note">아직 카테고리가 없습니다. 선택하지 않아도 저장할 수 있어요.</p>
           )}
+        </div>
+        <section className="notice-box" aria-labelledby="notice-title">
+          <h2 id="notice-title">⚠️ 올리기 전에 확인해 주세요</h2>
+          <p>여기 올린 내용은 <b>로그인하지 않은 외부 사람도 볼 수 있어요.</b> 다음 내용은 넣지 말아 주세요.</p>
+          <ul>
+            <li>고객·임직원 개인정보 (이름, 연락처, 사번, 이메일 등)</li>
+            <li>사내 기밀, 미공개 프로젝트, 내부 시스템 주소나 화면</li>
+            <li>API 키, 비밀번호, 토큰</li>
+            <li>개인정보나 내부 데이터가 보이는 스크린샷</li>
+          </ul>
+        </section>
+        <div className={`field agree${agreeErr ? ' invalid' : ''}`} id="f-agree">
+          <label className="agree-label">
+            <input
+              type="checkbox"
+              checked={agreed}
+              aria-invalid={agreeErr}
+              onChange={(e) => { setAgreed(e.target.checked); if (e.target.checked) setAgreeErr(false); }}
+            />
+            <span>개인정보·사내 기밀·인증 정보가 포함되지 않았음을 확인했어요. *</span>
+          </label>
         </div>
         <div className="form-actions">
           <button type="button" className="pill big" onClick={() => (window.history.length > 1 ? router.back() : router.push(cancelHref))}>취소</button>
