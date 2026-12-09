@@ -95,6 +95,25 @@ export const memoryStore: DataStore = {
     for (const svc of s.services) svc.filterIds = svc.filterIds.filter((f) => f !== id);
   },
 
+  async reorderFilters(ids) {
+    const s = state();
+    const byId = new Map(s.filters.map((f) => [f.id, f]));
+    if (ids.length !== s.filters.length || new Set(ids).size !== ids.length || ids.some((id) => !byId.has(id))) {
+      throw new Error('필터 목록이 바뀌었습니다');
+    }
+    s.filters = ids.map((id) => byId.get(id)!);
+  },
+
+  async setServiceInFilter(filterId, serviceId, included) {
+    const s = state();
+    if (!s.filters.some((f) => f.id === filterId)) throw new Error('필터를 찾을 수 없습니다');
+    const svc = s.services.find((x) => x.id === serviceId);
+    if (!svc) throw new Error('서비스를 찾을 수 없습니다');
+    const has = svc.filterIds.includes(filterId);
+    if (included && !has) svc.filterIds.push(filterId);
+    if (!included && has) svc.filterIds = svc.filterIds.filter((f) => f !== filterId);
+  },
+
   async getProfile(id) {
     const p = state().profiles.find((x) => x.id === id);
     return p ? copy(p) : null;
