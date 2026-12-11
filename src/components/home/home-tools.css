@@ -50,6 +50,10 @@
 
 @media (max-width: 639px) {
   .hero-search { width: 100%; }
+  /* 폰에서는 '★ 내 서비스'도 필터 태그와 한 흐름으로 이어진다 (혼자 한 줄을 차지하지 않게) */
+  .toolbar { gap: 8px 6px; }
+  .toolbar .chips { display: contents; }
+  .toolbar .divider, .toolbar .spacer { display: none; }
   .result-meta { width: 100%; justify-content: space-between; }
   .hchips {
     top: var(--layout-header-height); left: 0; right: 0; height: auto;

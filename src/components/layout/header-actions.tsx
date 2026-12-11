@@ -25,15 +25,15 @@ export async function HeaderActions() {
   return (
     <div className="nav">
       <Suspense fallback={null}><LoginError /></Suspense>
-      <Link className="pill hide-m" href="/about">About Us<LinkPending /></Link>
+      <Link className="pill" href="/about">About Us<LinkPending /></Link>
       {user.state === 'member' ? (
         <>
-          <Link className="pill fill" href="/services/new">+ 서비스 등록<LinkPending /></Link>
+          <Link className="pill fill" aria-label="+ 서비스 등록" href="/services/new"><span>+ <span className="hide-m">서비스 </span>등록</span><LinkPending /></Link>
           <ProfileMenu displayName={user.profile.displayName} teamName={user.profile.teamName} admin={user.admin} profileId={user.profile.id} character={user.profile.character ?? null} />
         </>
       ) : (
         <>
-          <Link className="pill fill" href={user.state === 'pending' ? '/signup?next=%2Fservices%2Fnew' : signIn('/services/new')}>+ 서비스 등록</Link>
+          <Link className="pill fill" aria-label="+ 서비스 등록" href={user.state === 'pending' ? '/signup?next=%2Fservices%2Fnew' : signIn('/services/new')}><span>+ <span className="hide-m">서비스 </span>등록</span></Link>
           <Link className="account" href={user.state === 'pending' ? '/signup' : signIn('/')} aria-label="로그인" title="로그인">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="8" r="4" />

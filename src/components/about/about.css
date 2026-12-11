@@ -105,9 +105,11 @@
 
 
 @media (max-width: 639px) {
-  .hang-slot { width: 160px; height: calc(var(--rope) * .6 + 260px); }
+  /* 좁은 폰에서도 항상 두 칸 (소수점 반올림으로 줄이 바뀌지 않게 1px 뺀다) */
+  .hang-slot { width: min(160px, calc((100% - var(--gap)) / 2 - 1px)); height: calc(var(--rope) * .6 + 260px); }
   .hang-rope { height: calc(var(--rope) * .6); }
-  .hang-card { width: 150px; height: 230px; }
+  /* 카드가 화면을 채우므로 카드 위에서도 위아래 스크롤이 되게 한다 (좌우로 끌면 흔들린다) */
+  .hang-card { width: min(150px, calc(100% - 6px)); height: 230px; touch-action: pan-y; }
   .hang-name { font-size: 22px; }
   .hang-services li { font-size: 11px; padding: 5px 0; }
   .hang-more { font-size: 10px; padding: 6px 8px; }
