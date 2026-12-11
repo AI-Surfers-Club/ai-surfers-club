@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SideLabel, Ticker } from '@/components/layout/ticker';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_URL } from '@/lib/site';
+import { GATE_COOKIE, isUnlocked } from '@/lib/gate/rules';
 
 export const metadata: Metadata = {
   title: SITE_NAME,
@@ -16,7 +18,9 @@ export const metadata: Metadata = {
 };
 
 // modal: About Us 처럼 지금 화면 위에 띄우는 팝업 자리 (app/@modal)
-export default function RootLayout({ children, modal }: { children: ReactNode; modal: ReactNode }) {
+export default async function RootLayout({ children, modal }: { children: ReactNode; modal: ReactNode }) {
+  // 입장 전에는 헤더 메뉴·티커(서비스 이름, 현황)도 보이지 않게 한다
+  const inside = isUnlocked((await cookies()).get(GATE_COOKIE)?.value);
   return (
     <html lang="ko">
       <head>
@@ -30,12 +34,16 @@ export default function RootLayout({ children, modal }: { children: ReactNode; m
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       </head>
       <body>
-        <SiteHeader />
+        {inside && <SiteHeader />}
         {children}
-        <SiteFooter />
-        {modal}
-        <SideLabel />
-        <Ticker />
+        {inside && (
+          <>
+            <SiteFooter />
+            {modal}
+            <SideLabel />
+            <Ticker />
+          </>
+        )}
       </body>
     </html>
   );
